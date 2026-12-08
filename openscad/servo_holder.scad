@@ -6,84 +6,7 @@ include <libs/shape_cylinder.scad>
 //g_x_show_servo = true;
 g_x_show_servo = false;
 
-	//	CASE DIMENSIONS
-
-//Rounding of the corners
-g_r_rounding = 2.0;
-//Thickness of the walls across dimensions
-//The Length  side is the one long W
-g_tl_wall = 1.0;
-//The width side is the one long L
-g_tw_wall = 2.0;
-g_th_wall = 2.0;
-
-//Margins across all dimensions
-g_ml_fit = 0.3;
-g_mw_fit = 0.3;
-g_mh_fit = 0.3;
-
-	//	SERVO DIMENSIONS
-
-//The long dimension is up, I consider it as dropping
-g_l_servo_sts3215 = 35.0;
-g_w_servo_sts3215 = 24.73;
-g_h_servo_sts3215 = 45.2;
-//Detent where the front screw are located from the front plate
-g_l_sts3215_screw_front_detent = 2.0;
-g_l_sts3215_screw_rear_detent = 2.5;
-	//	FRONT SCREW HOLES
-	//I do center of the cross of the four screw
-	//so I have offset to center of the cross, and pitch in lenght and width
-	//This way I decouple pitch from offset
-
-g_d_sts3215_screw_hole = 2.0;
-
-g_pl_sts3215_front_screw_hole = 21;
-g_pw_sts3215_front_screw_hole = 20.5;
-g_ol_sts3215_front_screw_hole = 18.0 + g_pl_sts3215_front_screw_hole/2;
-
-	//	REAR SCREW HOLES
-	//I do center of the cross of the four screw
-	//so I have offset to center of the cross, and pitch in lenght and width
-	//This way I decouple pitch from offset
-
-g_pl_sts3215_rear_screw_hole = 24.5;
-g_pw_sts3215_rear_screw_hole = 20.5;
-g_ol_sts3215_rear_screw_hole = 18.0 + g_pl_sts3215_rear_screw_hole/2;
-
-
-	// SERVO DISK MOUNT
-//Distance from center shaft to bottom
-g_dl_bot_disk = 10.0;
-//Diameter of the servo disk
-g_d_disk = 21.0;
-
-	//	SERVO CONNECTOR
-	//	Along the W H Rear plane
-//Height offset of the connector
-g_oh_sts3215_rear_connector = 23.5;
-//Dimensions of the connector, L is the long side and is along W axis
-g_l_sts3215_rear_connector = 4.0;
-g_w_sts3215_rear_connector = 21.0;
-//Add margin to the hole
-g_ml_sts3215_rear_connector = 1.0;
-g_mw_sts3215_rear_connector = 1.0;
-
-	//	FRONT SCREW RAILS
-	// W H Front plane
-//length of the rail (long side)
-g_l_sts3215_rail_front = g_pl_sts3215_front_screw_hole + 2 * g_d_sts3215_screw_hole;
-//width of the rail (short side)
-g_w_sts3215_rail_front = g_d_sts3215_screw_hole * 2;
-
-	//	REAR SCREW RAILS
-	// W H Rear plane
-	//The rails are horizontal on the rear
-//width of the rail (short side)
-g_l_sts3215_rail_rear = g_d_sts3215_screw_hole * 2;
-//length of the rail (long side)
-g_w_sts3215_rail_rear = g_pw_sts3215_rear_screw_hole + 2 * g_d_sts3215_screw_hole;
-
+include <sts3215_constants.scad>
 
 module split_front_rear(cut_x = 0, front = true, size = 1000)
 {
@@ -99,7 +22,6 @@ module split_front_rear(cut_x = 0, front = true, size = 1000)
                 cube([size + cut_x, 2*size, 2*size]);
     }
 }
-
 
 module peg
 (
@@ -125,8 +47,8 @@ module assembly_flange
 	//hole
 	i_d_hole,
 	//nut case
-	i_d_nut,
-	i_l_nut,
+	i_d_nut = 0,
+	i_l_nut = 0,
 	i_n_precision,
 )
 {
@@ -179,37 +101,38 @@ module assembly_flange
 				i_h = i_l,
 				i_e = i_n_precision
 			);
+			if ((i_d_nut >0) && (i_l_nut))
+			{
+				//Front Nut
+				translate
+				([
+					1 * i_l,
+					+ 0.5 * i_d_case,
+					+ 0.5 * i_d_case,
+				])
+				rotate([0,90,180])	
+				shape_cylinder
+				(
+					i_d = i_d_nut,
+					i_h = i_l_nut,
+					i_e = i_n_precision
+				);
 
-			//Front Nut
-			translate
-			([
-				1 * i_l,
-				+ 0.5 * i_d_case,
-				+ 0.5 * i_d_case,
-			])
-			rotate([0,90,180])	
-			shape_cylinder
-			(
-				i_d = i_d_nut,
-				i_h = i_l_nut,
-				i_e = i_n_precision
-			);
-
-			//Rear Nut
-			translate
-			([
-				0 * i_l,
-				+ 0.5 * i_d_case,
-				+ 0.5 * i_d_case,
-			])
-			rotate([0,90,0])	
-			shape_cylinder
-			(
-				i_d = i_d_nut,
-				i_h = i_l_nut,
-				i_e = i_n_precision
-			);
-
+				//Rear Nut
+				translate
+				([
+					0 * i_l,
+					+ 0.5 * i_d_case,
+					+ 0.5 * i_d_case,
+				])
+				rotate([0,90,0])	
+				shape_cylinder
+				(
+					i_d = i_d_nut,
+					i_h = i_l_nut,
+					i_e = i_n_precision
+				);
+			}
 		}
 
 	}	//Difference assembly
@@ -278,9 +201,10 @@ module servo_holder
 	i_w_rail_rear = g_w_sts3215_rail_rear,
 
 		//	ASSEMBLY FLANGE
-	i_w_flange_nut = 4.0+0.3,
+	//i_w_flange_nut = 4.0+0.3,
+	i_w_flange_nut = 0.0,
 	i_w_flange_hole = 2.5+0.3,
-	i_w_flange_case = 5.5,
+	i_w_flange_case = 4.0,
 )
 {
 	n_precision = 0.01;
@@ -469,6 +393,28 @@ module servo_holder
 				i_h = i_tl_wall+i_ml_fit,
 				i_e = n_precision
 			);			
+
+				//----------------------------------------
+				//	Rear Wheel
+				//----------------------------------------
+			//Extrude the window for the front round bracket
+			//Translate to the side
+			translate
+			([
+				//align to front WH face
+				-i_l_servo/2 - 1 * i_tl_wall - 1 * i_ml_fit,
+				0,
+				//center on the axel H
+				i_dl_bot_disk+i_th_wall+i_mh_fit
+			])
+			//Put the wheel straight up
+			rotate([0,90,0])
+			shape_cylinder
+			(
+				i_d = i_d_disk,
+				i_h = i_tl_wall+i_ml_fit+i_l_screw_rear_detent,
+				i_e = n_precision
+			);		
 
 				//----------------------------------------
 				//	Front Screw Holes

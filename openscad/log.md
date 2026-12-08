@@ -47,3 +47,17 @@ Before progressing I print a prototype, added a cute explode parameter
 Slicing
 
 ![](/images/Screenshot%202026-12-08%20130651.jpg)
+
+# Refit
+
+The floating shaft didn't fit, I made an hole for it, reprinted and now fits great
+
+# Legs
+
+Now for the legs. I'm thinking of using the floating shaft and doing double supported legs that should be very sturdy
+
+Another idea is not doing double support and only front, take less space.
+
+# Body
+
+I use a framework 13 motherboard
