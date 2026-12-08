@@ -3,6 +3,9 @@
 include <libs/shape_rounded_rectangle.scad>
 include <libs/shape_cylinder.scad>
 
+//g_x_show_servo = true;
+g_x_show_servo = false;
+
 	//	CASE DIMENSIONS
 
 //Rounding of the corners
@@ -11,8 +14,8 @@ g_r_rounding = 2.0;
 //The Length  side is the one long W
 g_tl_wall = 1.0;
 //The width side is the one long L
-g_tw_wall = 1.0;
-g_th_wall = 1.0;
+g_tw_wall = 2.0;
+g_th_wall = 2.0;
 
 //Margins across all dimensions
 g_ml_fit = 0.3;
@@ -82,6 +85,22 @@ g_l_sts3215_rail_rear = g_d_sts3215_screw_hole * 2;
 g_w_sts3215_rail_rear = g_pw_sts3215_rear_screw_hole + 2 * g_d_sts3215_screw_hole;
 
 
+module split_front_rear(cut_x = 0, front = true, size = 1000)
+{
+    intersection()
+	{
+        children();
+
+        if (front)
+            translate([cut_x, -size, -size])
+                cube([size, 2*size, 2*size]);
+        else
+            translate([-size, -size, -size])
+                cube([size + cut_x, 2*size, 2*size]);
+    }
+}
+
+
 module peg
 (
 	i_d = i_d,
@@ -97,6 +116,104 @@ module peg
 		i_e = i_e
 	);
 }
+
+module assembly_flange
+(
+	//Case size
+	i_l,
+	i_d_case,
+	//hole
+	i_d_hole,
+	//nut case
+	i_d_nut,
+	i_l_nut,
+	i_n_precision,
+)
+{
+	translate([ - 0.5 * i_l, 0, 0])	
+	difference()
+	{
+		//Add
+		union()
+		{
+			//Half diameter base
+			cube
+			([
+				i_l,
+				i_d_case/2,
+				i_d_case,
+
+			]);
+			
+			//Hemisphere dome
+			translate
+			([
+				0,
+				+ 0.5 * i_d_case,
+				+ 0.5 * i_d_case,
+			])
+			rotate([0,90,0])	
+			shape_cylinder
+			(
+				i_d = i_d_case,
+				i_h = i_l,
+				i_e = i_n_precision
+			);
+			
+
+		}
+		//Sub
+		union()
+		{
+			//through hole
+			translate
+			([
+				0,
+				+ 0.5 * i_d_case,
+				+ 0.5 * i_d_case,
+			])
+			rotate([0,90,0])	
+			shape_cylinder
+			(
+				i_d = i_d_hole,
+				i_h = i_l,
+				i_e = i_n_precision
+			);
+
+			//Front Nut
+			translate
+			([
+				1 * i_l,
+				+ 0.5 * i_d_case,
+				+ 0.5 * i_d_case,
+			])
+			rotate([0,90,180])	
+			shape_cylinder
+			(
+				i_d = i_d_nut,
+				i_h = i_l_nut,
+				i_e = i_n_precision
+			);
+
+			//Rear Nut
+			translate
+			([
+				0 * i_l,
+				+ 0.5 * i_d_case,
+				+ 0.5 * i_d_case,
+			])
+			rotate([0,90,0])	
+			shape_cylinder
+			(
+				i_d = i_d_nut,
+				i_h = i_l_nut,
+				i_e = i_n_precision
+			);
+
+		}
+
+	}	//Difference assembly
+}	//assembly_flange()
 
 module servo_holder
 (
@@ -163,7 +280,7 @@ module servo_holder
 		//	ASSEMBLY FLANGE
 	i_w_flange_nut = 4.0+0.3,
 	i_w_flange_hole = 2.5+0.3,
-	i_w_flange_case = 5.0,
+	i_w_flange_case = 5.5,
 )
 {
 	n_precision = 0.01;
@@ -208,105 +325,6 @@ module servo_holder
 		}
 	}
 
-
-	module assembly_flange
-	(
-		//Case size
-		i_l,
-		i_d_case,
-		//hole
-		i_d_hole,
-		//nut case
-		i_d_nut,
-		i_l_nut,
-	)
-	{
-		translate([ - 0.5 * i_l, 0, 0])	
-		difference()
-		{
-			//Add
-			union()
-			{
-				//Half diameter base
-				cube
-				([
-					i_l,
-					i_d_case/2,
-					i_d_case,
-
-				]);
-				
-				//Hemisphere dome
-				translate
-				([
-					0,
-					+ 0.5 * i_d_case,
-					+ 0.5 * i_d_case,
-				])
-				rotate([0,90,0])	
-				shape_cylinder
-				(
-					i_d = i_d_case,
-					i_h = i_l,
-					i_e = n_precision
-				);
-				
-
-			}
-			//Sub
-			union()
-			{
-				//through hole
-				translate
-				([
-					0,
-					+ 0.5 * i_d_case,
-					+ 0.5 * i_d_case,
-				])
-				rotate([0,90,0])	
-				shape_cylinder
-				(
-					i_d = i_d_hole,
-					i_h = i_l,
-					i_e = n_precision
-				);
-
-				//Front Nut
-				translate
-				([
-					1 * i_l,
-					+ 0.5 * i_d_case,
-					+ 0.5 * i_d_case,
-				])
-				rotate([0,90,180])	
-				shape_cylinder
-				(
-					i_d = i_d_nut,
-					i_h = i_l_nut,
-					i_e = n_precision
-				);
-
-				//Rear Nut
-				translate
-				([
-					0 * i_l,
-					+ 0.5 * i_d_case,
-					+ 0.5 * i_d_case,
-				])
-				rotate([0,90,0])	
-				shape_cylinder
-				(
-					i_d = i_d_nut,
-					i_h = i_l_nut,
-					i_e = n_precision
-				);
-
-			}
-
-		}	//Difference assembly
-	}	//assembly_flange()
-
-	
 
 	difference()
 	{
@@ -395,11 +413,12 @@ module servo_holder
 				])
 				assembly_flange
 				(
-					i_l_servo + 0*i_tl_wall + 0*i_ml_fit,
+					i_l_servo + 2*i_tl_wall + 2*i_ml_fit,
 					i_w_flange_case,
 					i_w_flange_hole,
 					i_w_flange_nut,
 					2.5,
+					n_precision,
 				);
 				//Left Flanges
 				translate
@@ -414,11 +433,12 @@ module servo_holder
 				rotate([0,0,180])
 				assembly_flange
 				(
-					i_l_servo + 0*i_tl_wall + 0*i_ml_fit,
+					i_l_servo + 2*i_tl_wall + 2*i_ml_fit,
 					i_w_flange_case,
 					i_w_flange_hole,
 					i_w_flange_nut,
 					2.5,
+					n_precision,
 				);
 
 			}
@@ -428,11 +448,19 @@ module servo_holder
 		//Difference
 		union()
 		{
-			
-		
+				//----------------------------------------
+				//	Front Wheel
+				//----------------------------------------
 			//Extrude the window for the front round bracket
 			//Translate to the side
-			translate([i_l_servo/2+i_ml_fit,0,i_dl_bot_disk+i_th_wall+i_mh_fit])
+			translate
+			([
+				//align to front WH face
+				i_l_servo/2+0*i_ml_fit,
+				0,
+				//center on the axel H
+				i_dl_bot_disk+i_th_wall+i_mh_fit
+			])
 			//Put the wheel straight up
 			rotate([0,90,0])
 			shape_cylinder
@@ -440,8 +468,8 @@ module servo_holder
 				i_d = i_d_disk,
 				i_h = i_tl_wall+i_ml_fit,
 				i_e = n_precision
-			);
-				
+			);			
+
 				//----------------------------------------
 				//	Front Screw Holes
 				//----------------------------------------
@@ -520,11 +548,21 @@ module servo_holder
 
 }
 
+if (g_x_show_servo)
 translate([0.35,0,g_th_wall+g_mh_fit])
 color("purple")
 import("model/servo-motor_sts3215-v10.stl");
 
-servo_holder
-(
+if (false)
+servo_holder();
 
-);
+g_x_explode = 20.0;
+
+translate([g_x_explode/2,0,0])
+split_front_rear(cut_x = 0, front=true)
+    servo_holder();
+
+translate([-g_x_explode/2,0,0])
+split_front_rear(cut_x = 0, front=false)
+    servo_holder();
+

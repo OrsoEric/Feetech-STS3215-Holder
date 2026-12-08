@@ -32,3 +32,18 @@ This looks workable for now, but I feel I can do better buryint the nuts in the 
 
 ![](/images/Screenshot%202026-12-08%20123730.jpg)
 
+# Prototype
+
+Added a function to split in halves. I can do better by adding alignment features?
+
+I think I should use the case as primitive and add the flanges in another module
+
+I can do better on the bolt, I don't think I need a guard for the bolt?
+
+Before progressing I print a prototype, added a cute explode parameter
+
+![](/images/Screenshot%202026-12-08%20125645.jpg)
+
+Slicing
+
+![](/images/Screenshot%202026-12-08%20130651.jpg)
