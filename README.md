@@ -1,24 +1,57 @@
-# Abstract
+# Add the front rails
 
-The scope of the project is to build an heavy duty quadruped platform based on the STS3215 Feetech motor compatible with Mini Pupper 2
+Now I'm adding the rails in front of the screws. 
 
-# Documentation
+![](/images/Screenshot%202026-12-08%20100944.jpg)
 
-[STS3215 C001 7.4V](https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear)
+I need to modify the geometry, the case I need to do with it's own difference so I can add geometry to it
 
-[STS3215 C018 12V](https://www.feetechrc.com/525603)
+![](/images/Screenshot%202026-12-08%20102408.jpg)
 
-[Feetech STS Series](https://www.feetechrc.com/sts_ttl_series%20servo)
+Front rail and screw complete
 
-[Tutorial](https://www.hackster.io/ian-hong/feetech-serial-bus-servo-sts3215-setup-guide-fd16aa)
+I tested the margin and wall thickness and seems to check out
 
-![](/images/STS3212%20Drawing.jpg)
+# Add the rear rails
 
-# Specifications
+It's horizontal to fit
 
-- 3 joints per leg, Mini Pupper 2 configuration
-- Quad 18650 battery pack
-- Framework FW13 motherboard
+![](/images/Screenshot%202026-12-08%20113825.jpg)
 
+# Assembly
 
+The H rails won't let the servo in, this has to change.
 
+I'm thinking of splitting the case in two vertically, and sandwitch it
+
+Another idea is to change the construction with the rear plate lid and screw and bolt
+    seems like the better idea
+    it scales to twinned container for the scope of pupper shoulder
+
+This looks workable for now, but I feel I can do better buryint the nuts in the side wall
+
+![](/images/Screenshot%202026-12-08%20123730.jpg)
+
+# Prototype
+
+Added a function to split in halves. I can do better by adding alignment features?
+
+I think I should use the case as primitive and add the flanges in another module
+
+I can do better on the bolt, I don't think I need a guard for the bolt?
+
+Before progressing I print a prototype, added a cute explode parameter
+
+![](/images/Screenshot%202026-12-08%20125645.jpg)
+
+Slicing
+
+![](/images/Screenshot%202026-12-08%20130651.jpg)
+
+# Refit
+
+The floating shaft didn't fit, I made an hole for it, reprinted and now fits great
+
+![](images/ensh-ot-%202_26_-1_Screenshot%202026-12-08%20181211.jpg)
+
+![](/images/2026-12-08_17_49_IMG_20261208_174951.jpg)
