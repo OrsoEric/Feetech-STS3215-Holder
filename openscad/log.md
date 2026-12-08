@@ -12,4 +12,11 @@ Front rail and screw complete
 
 I tested the margin and wall thickness and seems to check out
 
-# 
+# Add the rear rails
+
+It's horizontal to fit
+
+![](/images/Screenshot%202026-12-08%20113825.jpg)
+
+
+

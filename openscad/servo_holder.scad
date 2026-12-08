@@ -30,9 +30,8 @@ g_w_servo_sts3215 = 24.73;
 g_h_servo_sts3215 = 45.2;
 //Detent where the front screw are located from the front plate
 g_l_sts3215_screw_front_detent = 2.0;
-
-
-	//	SERVO SCREW HOLES
+g_l_sts3215_screw_rear_detent = 2.5;
+	//	FRONT SCREW HOLES
 	//I do center of the cross of the four screw
 	//so I have offset to center of the cross, and pitch in lenght and width
 	//This way I decouple pitch from offset
@@ -42,7 +41,16 @@ g_d_sts3215_screw_hole = 2.0;
 g_pl_sts3215_front_screw_hole = 21;
 g_pw_sts3215_front_screw_hole = 20.5;
 g_ol_sts3215_front_screw_hole = 18.0 + g_pl_sts3215_front_screw_hole/2;
-g_ow_sts3215_front_screw_hole = 0.0;
+
+	//	REAR SCREW HOLES
+	//I do center of the cross of the four screw
+	//so I have offset to center of the cross, and pitch in lenght and width
+	//This way I decouple pitch from offset
+
+g_pl_sts3215_rear_screw_hole = 24.5;
+g_pw_sts3215_rear_screw_hole = 20.5;
+g_ol_sts3215_rear_screw_hole = 18.0 + g_pl_sts3215_rear_screw_hole/2;
+
 
 	// SERVO DISK MOUNT
 //Distance from center shaft to bottom
@@ -63,11 +71,18 @@ g_mw_sts3215_rear_connector = 1.0;
 
 	//	FRONT SCREW RAILS
 	// W H Front plane
-//width of the rail (short side)
-g_l_sts3215_rail_front = g_pl_sts3215_front_screw_hole + 2 * g_d_sts3215_screw_hole;
 //length of the rail (long side)
+g_l_sts3215_rail_front = g_pl_sts3215_front_screw_hole + 2 * g_d_sts3215_screw_hole;
+//width of the rail (short side)
 g_w_sts3215_rail_front = g_d_sts3215_screw_hole * 2;
-g_h_sts3215_rail_front = 5.0;
+
+	//	REAR SCREW RAILS
+	// W H Rear plane
+	//The rails are horizontal on the rear
+//width of the rail (short side)
+g_l_sts3215_rail_rear = g_d_sts3215_screw_hole * 2;
+//length of the rail (long side)
+g_w_sts3215_rail_rear = g_pw_sts3215_rear_screw_hole + 2 * g_d_sts3215_screw_hole;
 
 
 module peg
@@ -99,6 +114,7 @@ module servo_holder
     i_w_servo = g_w_servo_sts3215,
     i_h_servo = g_h_servo_sts3215,
 	i_l_screw_front_detent = g_l_sts3215_screw_front_detent,
+	i_l_screw_rear_detent = g_l_sts3215_screw_rear_detent,
 	//Case margins
 	i_ml_fit = g_ml_fit,
 	i_mw_fit = g_mw_fit,
@@ -110,15 +126,21 @@ module servo_holder
 	//Diameter of the servo disk
 	i_d_disk = g_d_disk,
 
-		//	Screw Hole Front
+		//	Screw Hole
 	
 	i_d_screw_hole = g_d_sts3215_screw_hole,
 
-	i_pl_screw_hole = g_pl_sts3215_front_screw_hole,
-    i_pw_screw_hole = g_pw_sts3215_front_screw_hole,
-    i_ol_screw_hole = g_ol_sts3215_front_screw_hole,
-	i_ow_screw_hole = g_ow_sts3215_front_screw_hole,
+		//	Screw Hole Front
 
+	i_pl_screw_hole_front = g_pl_sts3215_front_screw_hole,
+    i_pw_screw_hole_front = g_pw_sts3215_front_screw_hole,
+    i_ol_screw_hole_front = g_ol_sts3215_front_screw_hole,
+
+		//	Screw Hole Rear
+
+	i_pl_screw_hole_rear = g_pl_sts3215_rear_screw_hole,
+    i_pw_screw_hole_rear = g_pw_sts3215_rear_screw_hole,
+    i_ol_screw_hole_rear = g_ol_sts3215_rear_screw_hole,
 
 		// Rear Connector
 	//Height offset of the connector
@@ -135,7 +157,12 @@ module servo_holder
 	// W H Front plane
 	i_l_rail_front = g_l_sts3215_rail_front,
 	i_w_rail_front = g_w_sts3215_rail_front,
-	i_h_rail_front = g_h_sts3215_rail_front,
+
+		//	REAR SCREW RAILS
+	// W H Front plane
+	i_l_rail_rear = g_l_sts3215_rail_rear,
+	i_w_rail_rear = g_w_sts3215_rail_rear,
+
 )
 {
 	n_precision = 0.01;
@@ -188,9 +215,9 @@ module servo_holder
 			//add the hollow case
 			case();
 
-
+				//	FRONT SCREW RAILS
 			//I split the rail in two and put it over the front holes
-			for (ow = [-i_pw_screw_hole/2,i_pw_screw_hole/2])
+			for (ow = [-i_pw_screw_hole_front/2,i_pw_screw_hole_front/2])
 			translate
 			([
 				//Align with front plate
@@ -198,7 +225,7 @@ module servo_holder
 				//W axis split
 				ow,
 				//Put at the center cross of the screw holes
-				i_ol_screw_hole+i_th_wall+i_mh_fit
+				i_ol_screw_hole_front+i_th_wall+i_mh_fit
 			])
 			//Rotate vertically
 			rotate([0,90,180])
@@ -215,6 +242,36 @@ module servo_holder
 				i_d_screw_hole/2,
 				n_precision
 			);	
+
+				//	REAR SCREW RAILS
+			//I split the rail in two and put it over the front holes
+			for (oh = [-i_pl_screw_hole_rear/2,i_pl_screw_hole_rear/2])
+			translate
+			([
+				//Align with front plate
+				-0.5 * i_l_servo - 1 * i_tl_wall - 1 * i_ml_fit,
+				//W axis split
+				0,
+				//Put at the center cross of the screw holes
+				oh + i_ol_screw_hole_rear+i_th_wall+i_mh_fit
+			])
+			//Rotate vertically
+			rotate([0,90,0])
+			shape_rounded_rectangle
+			(
+				
+				//Length of the rail across H dimension
+				i_l_rail_rear,
+				//Width of the rail across W dimension
+				i_w_rail_rear,
+				//thickness is the wall plus detent. I leave one fit.
+				i_tl_wall + i_l_screw_rear_detent,
+				//rounding has to be proportionate to the screw hole
+				i_d_screw_hole/2,
+				n_precision
+			);	
+
+
 
 
 		}
@@ -234,19 +291,21 @@ module servo_holder
 				i_h = i_tl_wall+i_ml_fit,
 				i_e = n_precision
 			);
-
+				
+				//----------------------------------------
 				//Front Screw Holes
-			for (ol = [-i_pl_screw_hole/2,i_pl_screw_hole/2])
-			for (ow = [-i_pw_screw_hole/2,i_pw_screw_hole/2])
+				//----------------------------------------
+			for (ol = [-i_pl_screw_hole_front/2,i_pl_screw_hole_front/2])
+			for (ow = [-i_pw_screw_hole_front/2,i_pw_screw_hole_front/2])
 			{
 				translate
 				([
 					//align with front plate
 					i_l_servo/2+i_tl_wall+i_ml_fit,
 					//Split rail and add a global offset. I think this is useless
-					ow+i_ow_screw_hole,
+					ow,
 					//H plane. Split vertically and add the bottom plate, bottom fit, and center screw
-					ol+i_ol_screw_hole+i_th_wall+i_mh_fit
+					ol+i_ol_screw_hole_front+i_th_wall+i_mh_fit
 				])
 				//Put the wheel straight up
 				peg
@@ -258,8 +317,34 @@ module servo_holder
 				);
 			}
 
+				//----------------------------------------
+				//Rear Screw Holes
+				//----------------------------------------
+			for (ol = [-i_pl_screw_hole_rear/2,i_pl_screw_hole_rear/2])
+			for (ow = [-i_pw_screw_hole_rear/2,i_pw_screw_hole_rear/2])
+			{
+				translate
+				([
+					//align with front plate
+					- 0.5 * i_l_servo + i_l_screw_rear_detent,
+					//Split rail and add a global offset. I think this is useless
+					ow,
+					//H plane. Split vertically and add the bottom plate, bottom fit, and center screw
+					i_th_wall+i_mh_fit + ol + i_ol_screw_hole_rear
+				])
+				//Put it straight up
+				peg
+				(
+					i_d = i_d_screw_hole,
+					//Lenght of the hole is wall plus detent. Add the fit margin for good measure
+					i_h = i_tl_wall+i_ml_fit+i_l_screw_rear_detent,
+					i_e = n_precision,
+				);
+			}
 
+				//----------------------------------------
 				//Rear Connector hole
+				//----------------------------------------
 			translate
 			([
 				//Move it to the back wall aligned with the back wall. 
