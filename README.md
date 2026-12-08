@@ -1,3 +1,16 @@
+# Documentation
+
+[STS3215 C001 7.4V](https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear)
+
+[STS3215 C018 12V](https://www.feetechrc.com/525603)
+
+[Feetech STS Series](https://www.feetechrc.com/sts_ttl_series%20servo)
+
+[Tutorial](https://www.hackster.io/ian-hong/feetech-serial-bus-servo-sts3215-setup-guide-fd16aa)
+
+![](/images/STS3212%20Drawing.jpg)
+
+
 # Add the front rails
 
 Now I'm adding the rails in front of the screws. 
@@ -55,3 +68,9 @@ The floating shaft didn't fit, I made an hole for it, reprinted and now fits gre
 ![](images/ensh-ot-%202_26_-1_Screenshot%202026-12-08%20181211.jpg)
 
 ![](/images/2026-12-08_17_49_IMG_20261208_174951.jpg)
+
+# Attribution
+
+### Reference model
+
+https://www.printables.com/model/1477431-servo-motor-sts3215-feetech-model/files
