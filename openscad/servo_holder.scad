@@ -11,16 +11,13 @@ g_r_rounding = 2.0;
 //The Length  side is the one long W
 g_tl_wall = 1.0;
 //The width side is the one long L
-g_tw_wall = 0.0;
+g_tw_wall = 1.0;
 g_th_wall = 1.0;
 
 //Margins across all dimensions
 g_ml_fit = 0.3;
 g_mw_fit = 0.3;
 g_mh_fit = 0.3;
-
-
-
 
 	//	SERVO DIMENSIONS
 
@@ -163,6 +160,10 @@ module servo_holder
 	i_l_rail_rear = g_l_sts3215_rail_rear,
 	i_w_rail_rear = g_w_sts3215_rail_rear,
 
+		//	ASSEMBLY FLANGE
+	i_w_flange_nut = 4.0+0.3,
+	i_w_flange_hole = 2.5+0.3,
+	i_w_flange_case = 5.0,
 )
 {
 	n_precision = 0.01;
@@ -185,7 +186,7 @@ module servo_holder
 					i_l_servo + 2*i_tl_wall + 2*i_ml_fit,
 					i_w_servo + 2*i_tw_wall + 2*i_mw_fit,
 					//Height of the servo plus length and margin
-					i_h_servo + 1*i_th_wall + 1*i_mh_fit,
+					i_h_servo + 2*i_th_wall + 2*i_mh_fit,
 					i_r_rounding,
 					n_precision
 				);
@@ -207,6 +208,106 @@ module servo_holder
 		}
 	}
 
+
+	module assembly_flange
+	(
+		//Case size
+		i_l,
+		i_d_case,
+		//hole
+		i_d_hole,
+		//nut case
+		i_d_nut,
+		i_l_nut,
+	)
+	{
+		translate([ - 0.5 * i_l, 0, 0])	
+		difference()
+		{
+			//Add
+			union()
+			{
+				//Half diameter base
+				cube
+				([
+					i_l,
+					i_d_case/2,
+					i_d_case,
+
+				]);
+				
+				//Hemisphere dome
+				translate
+				([
+					0,
+					+ 0.5 * i_d_case,
+					+ 0.5 * i_d_case,
+				])
+				rotate([0,90,0])	
+				shape_cylinder
+				(
+					i_d = i_d_case,
+					i_h = i_l,
+					i_e = n_precision
+				);
+				
+
+			}
+			//Sub
+			union()
+			{
+				//through hole
+				translate
+				([
+					0,
+					+ 0.5 * i_d_case,
+					+ 0.5 * i_d_case,
+				])
+				rotate([0,90,0])	
+				shape_cylinder
+				(
+					i_d = i_d_hole,
+					i_h = i_l,
+					i_e = n_precision
+				);
+
+				//Front Nut
+				translate
+				([
+					1 * i_l,
+					+ 0.5 * i_d_case,
+					+ 0.5 * i_d_case,
+				])
+				rotate([0,90,180])	
+				shape_cylinder
+				(
+					i_d = i_d_nut,
+					i_h = i_l_nut,
+					i_e = n_precision
+				);
+
+				//Rear Nut
+				translate
+				([
+					0 * i_l,
+					+ 0.5 * i_d_case,
+					+ 0.5 * i_d_case,
+				])
+				rotate([0,90,0])	
+				shape_cylinder
+				(
+					i_d = i_d_nut,
+					i_h = i_l_nut,
+					i_e = n_precision
+				);
+
+			}
+
+		}	//Difference assembly
+	}	//assembly_flange()
+
+	
+
 	difference()
 	{
 		//Sum
@@ -215,7 +316,9 @@ module servo_holder
 			//add the hollow case
 			case();
 
+				//----------------------------------------
 				//	FRONT SCREW RAILS
+				//----------------------------------------
 			//I split the rail in two and put it over the front holes
 			for (ow = [-i_pw_screw_hole_front/2,i_pw_screw_hole_front/2])
 			translate
@@ -243,7 +346,9 @@ module servo_holder
 				n_precision
 			);	
 
+				//----------------------------------------
 				//	REAR SCREW RAILS
+				//----------------------------------------
 			//I split the rail in two and put it over the front holes
 			for (oh = [-i_pl_screw_hole_rear/2,i_pl_screw_hole_rear/2])
 			translate
@@ -271,7 +376,52 @@ module servo_holder
 				n_precision
 			);	
 
+				//----------------------------------------
+				//	SIDE THROUGH FLANGE ASSEMBLY
+				//----------------------------------------
 
+			
+			for (oh = [0,i_h_servo + 2*i_th_wall + 2*i_mh_fit-i_w_flange_case])
+			{
+				//Right Flanges
+				translate
+				([
+					//Align with front plate
+					0,
+					//W axis split
+					0.5 * i_w_servo + i_tw_wall + i_mw_fit -0.5,
+					//Put at the center cross of the screw holes
+					oh
+				])
+				assembly_flange
+				(
+					i_l_servo + 0*i_tl_wall + 0*i_ml_fit,
+					i_w_flange_case,
+					i_w_flange_hole,
+					i_w_flange_nut,
+					2.5,
+				);
+				//Left Flanges
+				translate
+				([
+					//Align with front plate
+					0,
+					//W axis split
+					-0.5 * i_w_servo - i_tw_wall - i_mw_fit +0.5,
+					//Put at the center cross of the screw holes
+					oh
+				])
+				rotate([0,0,180])
+				assembly_flange
+				(
+					i_l_servo + 0*i_tl_wall + 0*i_ml_fit,
+					i_w_flange_case,
+					i_w_flange_hole,
+					i_w_flange_nut,
+					2.5,
+				);
+
+			}
 
 
 		}
@@ -293,7 +443,7 @@ module servo_holder
 			);
 				
 				//----------------------------------------
-				//Front Screw Holes
+				//	Front Screw Holes
 				//----------------------------------------
 			for (ol = [-i_pl_screw_hole_front/2,i_pl_screw_hole_front/2])
 			for (ow = [-i_pw_screw_hole_front/2,i_pw_screw_hole_front/2])
@@ -318,7 +468,7 @@ module servo_holder
 			}
 
 				//----------------------------------------
-				//Rear Screw Holes
+				//	Rear Screw Holes
 				//----------------------------------------
 			for (ol = [-i_pl_screw_hole_rear/2,i_pl_screw_hole_rear/2])
 			for (ow = [-i_pw_screw_hole_rear/2,i_pw_screw_hole_rear/2])
@@ -343,7 +493,7 @@ module servo_holder
 			}
 
 				//----------------------------------------
-				//Rear Connector hole
+				//	Rear Connector hole
 				//----------------------------------------
 			translate
 			([
