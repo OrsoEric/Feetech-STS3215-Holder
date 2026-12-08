@@ -143,22 +143,50 @@ module servo_holder
 	//The holder is designed to drop the servo from above
 	//W H base going up
 
+	//I create an hollow case, so that the extrusion doesn'0t interfere with added features
+	module case()
+	{
+		difference()
+		{
+			//Sum
+			union()
+			{
+				//Outer dimensions
+				shape_rounded_rectangle
+				(
+					//Add two wall thickness and two margins to servo dimensions
+					i_l_servo + 2*i_tl_wall + 2*i_ml_fit,
+					i_w_servo + 2*i_tw_wall + 2*i_mw_fit,
+					//Height of the servo plus length and margin
+					i_h_servo + 1*i_th_wall + 1*i_mh_fit,
+					i_r_rounding,
+					n_precision
+				);
+			}
+			//Difference
+			union()
+			{
+				translate([0,0,i_th_wall+0*i_mh_fit])
+				//Extrude the inside, I need to add the margins
+				shape_rounded_rectangle
+				(
+					i_l_servo + 2*i_ml_fit,
+					i_w_servo + 2*i_mw_fit,
+					i_h_servo + 1*i_mh_fit,
+					i_r_rounding,
+					n_precision
+				);
+			}
+		}
+	}
+
 	difference()
 	{
 		//Sum
 		union()
 		{
-			//Bottom of the holder
-			shape_rounded_rectangle
-			(
-				//Add two wall thickness and two margins to servo dimensions
-				i_l_servo + 2*i_tl_wall + 2*i_ml_fit,
-				i_w_servo + 2*i_tw_wall + 2*i_mw_fit,
-				//Height of the servo plus length and margin
-				i_h_servo + 1*i_th_wall + 1*i_mh_fit,
-				i_r_rounding,
-				n_precision
-			);
+			//add the hollow case
+			case();
 
 
 			//I split the rail in two and put it over the front holes
@@ -193,16 +221,7 @@ module servo_holder
 		//Difference
 		union()
 		{
-			translate([0,0,i_th_wall+0*i_mh_fit])
-			//Extrude the inside, I need to add the margins
-			shape_rounded_rectangle
-			(
-				i_l_servo + 2*i_ml_fit,
-				i_w_servo + 2*i_mw_fit,
-				i_h_servo + 1*i_mh_fit,
-				i_r_rounding,
-				n_precision
-			);
+			
 		
 			//Extrude the window for the front round bracket
 			//Translate to the side
@@ -233,7 +252,8 @@ module servo_holder
 				peg
 				(
 					i_d = i_d_screw_hole,
-					i_h = 10*i_tl_wall+i_ml_fit,
+					//Lenght of the hole is wall plus detent. Add the fit margin for good measure
+					i_h = i_tl_wall+i_ml_fit+i_l_screw_front_detent,
 					i_e = n_precision,
 				);
 			}
