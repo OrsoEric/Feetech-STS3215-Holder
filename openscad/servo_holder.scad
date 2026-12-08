@@ -22,14 +22,14 @@ g_mh_fit = 0.3;
 
 
 
-
-
 	//	SERVO DIMENSIONS
 
 //The long dimension is up, I consider it as dropping
-g_l_servo_sts3125 = 35.0;
-g_w_servo_sts3125 = 24.73;
-g_h_servo_sts3125 = 45.2;
+g_l_servo_sts3215 = 35.0;
+g_w_servo_sts3215 = 24.73;
+g_h_servo_sts3215 = 45.2;
+//Detent where the front screw are located from the front plate
+g_l_sts3215_screw_front_detent = 2.0;
 
 
 	//	SERVO SCREW HOLES
@@ -37,24 +37,37 @@ g_h_servo_sts3125 = 45.2;
 	//so I have offset to center of the cross, and pitch in lenght and width
 	//This way I decouple pitch from offset
 
-g_d_sts3125_screw_hole = 2.0;
+g_d_sts3215_screw_hole = 2.0;
 
-g_pl_sts3125_front_screw_hole = 21;
-g_pw_sts3125_front_screw_hole = 20.5;
-g_ol_sts3125_front_screw_hole = 18.0 + g_pl_sts3125_front_screw_hole/2;
-g_ow_sts3125_front_screw_hole = 0.0;
+g_pl_sts3215_front_screw_hole = 21;
+g_pw_sts3215_front_screw_hole = 20.5;
+g_ol_sts3215_front_screw_hole = 18.0 + g_pl_sts3215_front_screw_hole/2;
+g_ow_sts3215_front_screw_hole = 0.0;
 
 	// SERVO DISK MOUNT
 //Distance from center shaft to bottom
 g_dl_bot_disk = 10.0;
 //Diameter of the servo disk
-g_d_disk = 20.0;
+g_d_disk = 21.0;
 
-	// FRONT SCREW RAILS
+	//	SERVO CONNECTOR
+	//	Along the W H Rear plane
+//Height offset of the connector
+g_oh_sts3215_rear_connector = 23.5;
+//Dimensions of the connector, L is the long side and is along W axis
+g_l_sts3215_rear_connector = 4.0;
+g_w_sts3215_rear_connector = 21.0;
+//Add margin to the hole
+g_ml_sts3215_rear_connector = 1.0;
+g_mw_sts3215_rear_connector = 1.0;
 
-g_l_sts3125_rail_front = g_pl_sts3125_front_screw_hole + 2 * g_d_sts3125_screw_hole;
-g_w_sts3125_rail_front = g_d_sts3125_screw_hole *2;
-g_h_sts3125_rail_front = 5.0;
+	//	FRONT SCREW RAILS
+	// W H Front plane
+//width of the rail (short side)
+g_l_sts3215_rail_front = g_pl_sts3215_front_screw_hole + 2 * g_d_sts3215_screw_hole;
+//length of the rail (long side)
+g_w_sts3215_rail_front = g_d_sts3215_screw_hole * 2;
+g_h_sts3215_rail_front = 5.0;
 
 
 module peg
@@ -73,11 +86,6 @@ module peg
 	);
 }
 
-/*
-translate([50,0,0])
-peg();
-*/
-
 module servo_holder
 (
 	//Wall
@@ -87,27 +95,47 @@ module servo_holder
 	//Rouding
 	i_r_rounding = g_r_rounding,
 	//Servo Dimensions
-	i_l_servo = g_l_servo_sts3125,
-    i_w_servo = g_w_servo_sts3125,
-    i_h_servo = g_h_servo_sts3125,
+	i_l_servo = g_l_servo_sts3215,
+    i_w_servo = g_w_servo_sts3215,
+    i_h_servo = g_h_servo_sts3215,
+	i_l_screw_front_detent = g_l_sts3215_screw_front_detent,
 	//Case margins
 	i_ml_fit = g_ml_fit,
 	i_mw_fit = g_mw_fit,
 	i_mh_fit = g_mh_fit,
-		//Servo Wheel
+		
+		//	Servo Wheel
 	//Distance from center shaft to bottom
 	i_dl_bot_disk = g_dl_bot_disk,
 	//Diameter of the servo disk
 	i_d_disk = g_d_disk,
 
-		//Scre Hole
+		//	Screw Hole Front
 	
-	i_d_screw_hole = g_d_sts3125_screw_hole,
+	i_d_screw_hole = g_d_sts3215_screw_hole,
 
-	i_pl_screw_hole = g_pl_sts3125_front_screw_hole,
-    i_pw_screw_hole = g_pw_sts3125_front_screw_hole,
-    i_ol_screw_hole = g_ol_sts3125_front_screw_hole,
-	i_ow_screw_hole = g_ow_sts3125_front_screw_hole,
+	i_pl_screw_hole = g_pl_sts3215_front_screw_hole,
+    i_pw_screw_hole = g_pw_sts3215_front_screw_hole,
+    i_ol_screw_hole = g_ol_sts3215_front_screw_hole,
+	i_ow_screw_hole = g_ow_sts3215_front_screw_hole,
+
+
+		// Rear Connector
+	//Height offset of the connector
+    i_oh_rear_connector = g_oh_sts3215_rear_connector,
+    //Dimensions of the connector, L i
+    i_l_rear_connector = g_l_sts3215_rear_connector,
+    i_w_rear_connector = g_w_sts3215_rear_connector,
+    //Add margin to the hole
+	i_ml_rear_connector = g_ml_sts3215_rear_connector,
+    i_mw_rear_connector = g_mw_sts3215_rear_connector,
+
+
+		//	FRONT SCREW RAILS
+	// W H Front plane
+	i_l_rail_front = g_l_sts3215_rail_front,
+	i_w_rail_front = g_w_sts3215_rail_front,
+	i_h_rail_front = g_h_sts3215_rail_front,
 )
 {
 	n_precision = 0.01;
@@ -132,6 +160,35 @@ module servo_holder
 				n_precision
 			);
 
+
+			//I split the rail in two and put it over the front holes
+			for (ow = [-i_pw_screw_hole/2,i_pw_screw_hole/2])
+			translate
+			([
+				//Align with front plate
+				i_l_servo/2+i_tl_wall+i_ml_fit,
+				//W axis split
+				ow,
+				//Put at the center cross of the screw holes
+				i_ol_screw_hole+i_th_wall+i_mh_fit
+			])
+			//Rotate vertically
+			rotate([0,90,180])
+			shape_rounded_rectangle
+			(
+				
+				//Length of the rail across H dimension
+				i_l_rail_front,
+				//Width of the rail across W dimension
+				i_w_rail_front,
+				//thickness is the wall plus detent. I leave one fit.
+				i_tl_wall + i_l_screw_front_detent,
+				//rounding has to be proportionate to the screw hole
+				i_d_screw_hole/2,
+				n_precision
+			);	
+
+
 		}
 		//Difference
 		union()
@@ -146,7 +203,7 @@ module servo_holder
 				i_r_rounding,
 				n_precision
 			);
-
+		
 			//Extrude the window for the front round bracket
 			//Translate to the side
 			translate([i_l_servo/2+i_ml_fit,0,i_dl_bot_disk+i_th_wall+i_mh_fit])
@@ -159,14 +216,17 @@ module servo_holder
 				i_e = n_precision
 			);
 
-				//Front Hole
+				//Front Screw Holes
 			for (ol = [-i_pl_screw_hole/2,i_pl_screw_hole/2])
 			for (ow = [-i_pw_screw_hole/2,i_pw_screw_hole/2])
 			{
 				translate
 				([
+					//align with front plate
 					i_l_servo/2+i_tl_wall+i_ml_fit,
+					//Split rail and add a global offset. I think this is useless
 					ow+i_ow_screw_hole,
+					//H plane. Split vertically and add the bottom plate, bottom fit, and center screw
 					ol+i_ol_screw_hole+i_th_wall+i_mh_fit
 				])
 				//Put the wheel straight up
@@ -177,6 +237,27 @@ module servo_holder
 					i_e = n_precision,
 				);
 			}
+
+
+				//Rear Connector hole
+			translate
+			([
+				//Move it to the back wall aligned with the back wall. 
+				-i_l_servo*0.5-i_tl_wall-i_ml_fit,
+				0,
+				//Move it up to the hole. account for bottom wall
+				i_oh_rear_connector+i_th_wall+i_mh_fit
+			])
+			//Rotate vertically
+			rotate([0,90,0])
+			shape_rounded_rectangle
+			(
+				i_l_rear_connector + i_ml_rear_connector,
+				i_w_rear_connector + i_mw_rear_connector,
+				i_tl_wall + i_ml_fit,
+				i_r_rounding,
+				n_precision
+			);	
 
 
 		}
