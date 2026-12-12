@@ -499,7 +499,7 @@ translate([0.35,0,g_th_wall+g_mh_fit])
 color("purple")
 import("model/servo-motor_sts3215-v10.stl");
 
-if (false)
+//if (false)
 servo_holder();
 
 if (false)

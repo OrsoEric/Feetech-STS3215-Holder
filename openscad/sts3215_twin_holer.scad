@@ -11,12 +11,118 @@ g_x_show_sts3215_twin_holder = true;
 //if (g_x_show_servo)
 
 
+module assembly_flange
+(
+	//Case size
+	i_l,
+	i_d_case,
+	//hole
+	i_d_hole,
+	//nut case
+	i_d_nut = 0,
+	i_l_nut = 0,
+	i_n_precision,
+)
+{
+	translate([ - 0.5 * i_l, 0, 0])	
+	difference()
+	{
+		//Add
+		union()
+		{
+			//Half diameter base
+			cube
+			([
+				i_l,
+				i_d_case/2,
+				i_d_case,
+
+			]);
+			
+			//Hemisphere dome
+			translate
+			([
+				0,
+				+ 0.5 * i_d_case,
+				+ 0.5 * i_d_case,
+			])
+			rotate([0,90,0])	
+			shape_cylinder
+			(
+				i_d = i_d_case,
+				i_h = i_l,
+				i_e = i_n_precision
+			);
+			
+
+		}
+		//Sub
+		union()
+		{
+			//through hole
+			translate
+			([
+				0,
+				+ 0.5 * i_d_case,
+				+ 0.5 * i_d_case,
+			])
+			rotate([0,90,0])	
+			shape_cylinder
+			(
+				i_d = i_d_hole,
+				i_h = i_l,
+				i_e = i_n_precision
+			);
+			if ((i_d_nut >0) && (i_l_nut))
+			{
+				//Front Nut
+				translate
+				([
+					1 * i_l,
+					+ 0.5 * i_d_case,
+					+ 0.5 * i_d_case,
+				])
+				rotate([0,90,180])	
+				shape_cylinder
+				(
+					i_d = i_d_nut,
+					i_h = i_l_nut,
+					i_e = i_n_precision
+				);
+
+				//Rear Nut
+				translate
+				([
+					0 * i_l,
+					+ 0.5 * i_d_case,
+					+ 0.5 * i_d_case,
+				])
+				rotate([0,90,0])	
+				shape_cylinder
+				(
+					i_d = i_d_nut,
+					i_h = i_l_nut,
+					i_e = i_n_precision
+				);
+			}
+		}
+
+	}	//Difference assembly
+}	//assembly_flange()
+
+
 module sts3215_twin_holder
 (
 
 	i_x_hub_left = true,
 	i_x_hub_right = true,
 	n_precision = 0.01,
+
+		//	ASSEMBLY FLANGE
+	//i_w_flange_nut = 4.0+0.3,
+	i_w_flange_nut = 0.0,
+	i_w_flange_hole = 2.5+0.3,
+	i_w_flange_case = 4.0,
 )
 {
 	//Servo holder pitch
@@ -75,6 +181,112 @@ module sts3215_twin_holder
 				);
 
 			}
+
+				//----------------------------------------
+				//	SIDE THROUGH FLANGE ASSEMBLY
+				//----------------------------------------
+
+			//Right Flanges
+			translate
+			([
+				//Align with front plate
+				0,
+				//W axis split
+				1.0 * g_w_servo_sts3215 + 1.5 * g_tw_wall + 2.0 * g_mw_fit-0.5,
+				//Put at the center cross of the screw holes
+				1.0 * g_h_servo_sts3215 + 0.6
+			])
+			assembly_flange
+			(
+				//Case size
+				i_l = g_l_servo_sts3215 + 2*g_tl_wall + 2*g_ml_fit,
+				i_d_case = 4,
+				//hole
+				i_d_hole = 2.5+0.3,
+				//nut case
+				i_d_nut = 0,
+				i_l_nut = 0,
+				i_n_precision = n_precision,
+			);
+
+
+			//Right Flanges
+			translate
+			([
+				//Align with front plate
+				0,
+				//W axis split
+				-1.0 * g_w_servo_sts3215 - 1.5 * g_tw_wall - 2.0 * g_mw_fit + 0.5,
+				//Put at the center cross of the screw holes
+				1.0 * g_h_servo_sts3215 + 0.6
+			])
+			rotate([0,0,180])
+			assembly_flange
+			(
+				//Case size
+				i_l = g_l_servo_sts3215 + 2*g_tl_wall + 2*g_ml_fit,
+				i_d_case = 4,
+				//hole
+				i_d_hole = 2.5+0.3,
+				//nut case
+				i_d_nut = 0,
+				i_l_nut = 0,
+				i_n_precision = n_precision,
+			);
+
+				//----------------------------------------
+				//	BOTTOM HROUGH FLANGE ASSEMBLY
+				//----------------------------------------
+
+			//Right Flanges
+			translate
+			([
+				//Align with front plate
+				0,
+				//W axis split
+				-1.0 * g_w_servo_sts3215 - 1.5 * g_tw_wall - 2.0 * g_mw_fit ,
+				//Put at the center cross of the screw holes
+				0.0 * g_h_servo_sts3215 + 0.0
+			])
+			rotate([-90,0,0])
+			assembly_flange
+			(
+				//Case size
+				i_l = g_l_servo_sts3215 + 2*g_tl_wall + 2*g_ml_fit,
+				i_d_case = 4,
+				//hole
+				i_d_hole = 2.5+0.3,
+				//nut case
+				i_d_nut = 0,
+				i_l_nut = 0,
+				i_n_precision = n_precision,
+			);
+		
+			//Right Flanges
+			translate
+			([
+				//Align with front plate
+				0,
+				//W axis split
+				+1.0 * g_w_servo_sts3215 + 1.5 * g_tw_wall + 2.0 * g_mw_fit ,
+				//Put at the center cross of the screw holes
+				0.0 * g_h_servo_sts3215 + 0.0
+			])
+			rotate([-90,0,180])
+			assembly_flange
+			(
+				//Case size
+				i_l = g_l_servo_sts3215 + 2*g_tl_wall + 2*g_ml_fit,
+				i_d_case = 4,
+				//hole
+				i_d_hole = 2.5+0.3,
+				//nut case
+				i_d_nut = 0,
+				i_l_nut = 0,
+				i_n_precision = n_precision,
+			);
+
+
 		}
 		union()
 		{

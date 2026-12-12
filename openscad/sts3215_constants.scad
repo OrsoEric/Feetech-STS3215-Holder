@@ -90,7 +90,7 @@ g_d_sts3215_hub = 20.0;
 //Hole diameter
 g_d_sts3215_hub_screw_hole = 3.0;
 //Hole Nut Diameter
-g_d_sts3215_hub_nut_hole = 5.0;
+g_d_sts3215_hub_nut_hole = 5.5;
 //Pitch between hub holes
 g_p_sts3215_hub_screw_hole = 14.0;
 
