@@ -69,6 +69,19 @@ The floating shaft didn't fit, I made an hole for it, reprinted and now fits gre
 
 ![](/images/2026-12-08_17_49_IMG_20261208_174951.jpg)
 
+# Twin Servo
+
+Added Hub and peg and twinned the motors
+
+![](/images/Screenshot%202026-12-12%20120737.jpg)
+
+![](/images/2026-12-12_14_04_IMG_20261212_140427.jpg)
+
+The holes are too small for the screwdriver
+
+I'm thinking of adding 
+
+
 # Attribution
 
 ### Reference model

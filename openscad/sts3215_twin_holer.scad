@@ -151,15 +151,18 @@ module sts3215_twin_holder
 				translate([0,ow,0])
 				servo_holder();
 			}
-			//Instance the left hub
+			
+				//----------------------------------------
+				//	LEFT HUB
+				//----------------------------------------
 
 			if (i_x_hub_left)
 			{
-				translate([0,-l_w_side,l_h_disk])
+				translate([0,-l_w_side+0.1/2,l_h_disk])
 				rotate([0,0,-90])
 				sts3215_hub_positive
 				(
-					i_h_hub = g_h_sts3215_hub,
+					i_h_hub = g_h_sts3215_hub+0.1,
 					i_d_hub_top = g_d_sts3215_hub,
 					i_d_hub_bot_delta = 2,
 					i_r_edge_rounding = 1.0,
@@ -168,15 +171,19 @@ module sts3215_twin_holder
 
 			}
 
+				//----------------------------------------
+				//	RIGHT PEG
+				//----------------------------------------
+
 			//Instance for the right hub
 			if (i_x_hub_right)
 			{
-				translate([0,l_w_side,l_h_disk])
+				translate([0,l_w_side-0.1/2,l_h_disk])
 				rotate([0,90,90])
 				shape_cylinder
 				(
 					i_d = g_d_sts3215_peg,
-					i_h = g_h_sts3215_peg,
+					i_h = g_h_sts3215_peg+0.1,
 					i_e = n_precision
 				);
 
@@ -225,7 +232,7 @@ module sts3215_twin_holder
 			(
 				//Case size
 				i_l = g_l_servo_sts3215 + 2*g_tl_wall + 2*g_ml_fit,
-				i_d_case = 4,
+				i_d_case = 4.0,
 				//hole
 				i_d_hole = 2.5+0.3,
 				//nut case
@@ -291,10 +298,14 @@ module sts3215_twin_holder
 		union()
 		{
 
+			//----------------------------------------
+			//	Drill through for hub
+			//----------------------------------------
+
 			if (i_x_hub_left)
 			{
 				//Drill through all the way to screw in the screws
-				translate([0,-l_w_side,l_h_disk])
+				translate([0,-l_w_side-g_h_sts3215_hub,l_h_disk])
 				rotate([0,0,-90])
 				sts3215_hub_negative
 				(
