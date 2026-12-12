@@ -76,3 +76,31 @@ g_w_sts3215_rail_front = g_d_sts3215_screw_hole * 2;
 g_l_sts3215_rail_rear = g_d_sts3215_screw_hole * 2;
 //length of the rail (long side)
 g_w_sts3215_rail_rear = g_pw_sts3215_rear_screw_hole + 2 * g_d_sts3215_screw_hole;
+
+	// HUB
+//The way the hub is connected is by screwing an hub to the twin holder
+//Then you attach a servo on the other side.
+//There is a pass through hole to scre in the screw throught he whole assembly
+
+
+//Height of the hub
+g_h_sts3215_hub = 3.0;
+//Hub disk width
+g_d_sts3215_hub = 20.0;
+//Hole diameter
+g_d_sts3215_hub_screw_hole = 3.0;
+//Hole Nut Diameter
+g_d_sts3215_hub_nut_hole = 5.0;
+//Pitch between hub holes
+g_p_sts3215_hub_screw_hole = 14.0;
+
+//Screw Shaft Length for the nut and shaft
+g_l_sts3215_hub_screw_shaft = 3.0;
+g_l_sts3215_hub_screw_head = 2.0;
+
+
+	// RIGHT PEG
+//This is the right counter peg that will attach
+g_h_sts3215_peg = 2.5;
+g_d_sts3215_peg = 5.7;
+

@@ -502,13 +502,15 @@ import("model/servo-motor_sts3215-v10.stl");
 if (false)
 servo_holder();
 
-g_x_explode = 20.0;
+if (false)
+{
+	g_x_explode = 20.0;
 
-translate([g_x_explode/2,0,0])
-split_front_rear(cut_x = 0, front=true)
-    servo_holder();
+	translate([g_x_explode/2,0,0])
+	split_front_rear(cut_x = 0, front=true)
+		servo_holder();
 
-translate([-g_x_explode/2,0,0])
-split_front_rear(cut_x = 0, front=false)
-    servo_holder();
-
+	translate([-g_x_explode/2,0,0])
+	split_front_rear(cut_x = 0, front=false)
+		servo_holder();
+}
