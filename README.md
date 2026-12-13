@@ -82,6 +82,22 @@ The holes are too small for the screwdriver
 I'm thinking of adding 
 
 
+# Bearings
+
+I need to fix the passive anchor point, the hub isn't good enough.
+
+## Axial Bearing
+
+This isn't very good it takes too much space
+
+![](/images/2026-12-13_11_22_IMG_20261213_112207.jpg)
+
+## Radial Bearing
+
+This seems the right solution, I use 3x8x4 bearing screwed to the holder and plugs in the structure
+
+![](/images/2026-12-12_17_52_IMG_20261212_175259.jpg)
+
 # Attribution
 
 ### Reference model
