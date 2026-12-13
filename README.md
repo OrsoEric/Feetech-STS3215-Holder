@@ -14,6 +14,8 @@
 
 [M3 D8 H4 Bearing](https://www.ebay.it/itm/126201945413)
 
+M3x16 round head for the bearing
+
 
 # Add the front rails
 
@@ -101,6 +103,20 @@ This isn't very good it takes too much space
 This seems the right solution, I use 3x8x4 bearing screwed to the holder and plugs in the structure
 
 ![](/images/2026-12-12_17_52_IMG_20261212_175259.jpg)
+
+## 3° Print 
+
+This is getting close to working. 
+
+I need just to move the flanges all top side
+
+![](/images/2026-12-13_16_50_IMG_20261213_165005.jpg)
+
+![](/images/2026-12-13_16_52_IMG_20261213_165220.jpg)
+
+Printed with variable layer height
+
+![](/images/Screenshot%202026-12-13%20142629.png)
 
 # Attribution
 
