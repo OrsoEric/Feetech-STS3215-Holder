@@ -1,7 +1,7 @@
 	//	CASE DIMENSIONS
 
 //Rounding of the corners
-g_r_rounding = 2.0;
+g_r_rounding = 1.0;
 //Thickness of the walls across dimensions
 //The Length  side is the one long W
 g_tl_wall = 1.0;
@@ -111,10 +111,4 @@ g_d_sts3215_hub_bearing_top = 6.5;
 g_d_sts3215_hub_bearing_nut_hole = 5.5+0.4;
 //Pitch between hub holes
 g_p_sts3215_hub_bearing_screw_hole = 3.0 + 0.4;
-
-
-
-
-
-
 

@@ -187,19 +187,19 @@ module sts3215_twin_holder
 			}
 
 				//----------------------------------------
-				//	SIDE THROUGH FLANGE ASSEMBLY
+				//	TOP FLANGE ASSEMBLY
 				//----------------------------------------
 
-			//Right Flanges
 			translate
 			([
 				//Align with front plate
 				0,
 				//W axis split
-				1.0 * g_w_servo_sts3215 + 1.5 * g_tw_wall + 2.0 * g_mw_fit-0.5,
+				1.0 * g_w_servo_sts3215 + 1.5 * g_tw_wall + 2.0 * g_mw_fit,
 				//Put at the center cross of the screw holes
-				1.0 * g_h_servo_sts3215 + 0.6
+				1.0 * g_h_servo_sts3215 + 2.0 * g_tw_wall + 2.0 * g_mw_fit + 0.0
 			])
+			rotate([90,0,0])
 			assembly_flange
 			(
 				//Case size
@@ -214,21 +214,20 @@ module sts3215_twin_holder
 			);
 
 
-			//Right Flanges
 			translate
 			([
 				//Align with front plate
 				0,
 				//W axis split
-				-1.0 * g_w_servo_sts3215 - 1.5 * g_tw_wall - 2.0 * g_mw_fit + 0.5,
+				-1.0 * g_w_servo_sts3215 - 1.5 * g_tw_wall - 2.0 * g_mw_fit,
 				//Put at the center cross of the screw holes
-				1.0 * g_h_servo_sts3215 + 0.6
+				1.0 * g_h_servo_sts3215 + 2.0 * g_tw_wall + 2.0 * g_mw_fit + 0.0
 			])
-			rotate([0,0,180])
+			rotate([90,0,180])
 			assembly_flange
 			(
 				//Case size
-				i_l = g_l_servo_sts3215 + 2*g_tl_wall + 2*g_ml_fit,
+				i_l = g_l_servo_sts3215 + 2.0 *g_tl_wall + 2.0 *g_ml_fit,
 				i_d_case = 4.0,
 				//hole
 				i_d_hole = 2.5+0.3,
@@ -256,7 +255,7 @@ module sts3215_twin_holder
 			assembly_flange
 			(
 				//Case size
-				i_l = g_l_servo_sts3215 + 2*g_tl_wall + 2*g_ml_fit,
+				i_l = g_l_servo_sts3215 + 2.0 * g_tl_wall + 2.0 * g_ml_fit,
 				i_d_case = 4,
 				//hole
 				i_d_hole = 2.5+0.3,
