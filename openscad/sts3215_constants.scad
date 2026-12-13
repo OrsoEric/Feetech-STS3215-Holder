@@ -29,7 +29,7 @@ g_l_sts3215_screw_rear_detent = 1.5;
 	//so I have offset to center of the cross, and pitch in lenght and width
 	//This way I decouple pitch from offset
 
-g_d_sts3215_screw_hole = 2.0;
+g_d_sts3215_screw_hole = 2.0+0.4;
 
 g_pl_sts3215_front_screw_hole = 21;
 g_pw_sts3215_front_screw_hole = 20.5;
@@ -77,18 +77,17 @@ g_l_sts3215_rail_rear = g_d_sts3215_screw_hole * 2;
 //length of the rail (long side)
 g_w_sts3215_rail_rear = g_pw_sts3215_rear_screw_hole + 2 * g_d_sts3215_screw_hole;
 
-	// HUB
+	// HUB POWERED
 //The way the hub is connected is by screwing an hub to the twin holder
 //Then you attach a servo on the other side.
 //There is a pass through hole to scre in the screw throught he whole assembly
-
 
 //Height of the hub
 g_h_sts3215_hub = 3.0;
 //Hub disk width
 g_d_sts3215_hub = 20.0;
 //Hole diameter
-g_d_sts3215_hub_screw_hole = 3.0+0.5;
+g_d_sts3215_hub_screw_hole = 3.0+0.8;
 //Hole Nut Diameter
 g_d_sts3215_hub_nut_hole = 5.0+0.8;
 //Pitch between hub holes
@@ -98,11 +97,23 @@ g_p_sts3215_hub_screw_hole = 14.0;
 g_l_sts3215_hub_screw_shaft = 3.0;
 g_l_sts3215_hub_screw_head = 2.0;
 
+	// HUB BEARING
+	//I need a hub because I need a nut in the inner wall
 
-	// RIGHT PEG
-//This is the right counter peg that will attach
-g_h_sts3215_peg = 4.0;
-g_d_sts3215_peg = 5.7;
+//Height of the hub
+g_h_sts3215_hub_bearing = 3.0;
+//Height to center of the bearing hub
+g_oh_sts3215_hub_bearing = 10.0;
+//I have a conical feature
+g_d_sts3215_hub_bearing_base = 10.0;
+g_d_sts3215_hub_bearing_top = 6.5;
+//Hole Nut Diameter
+g_d_sts3215_hub_bearing_nut_hole = 5.5+0.4;
+//Pitch between hub holes
+g_p_sts3215_hub_bearing_screw_hole = 3.0 + 0.4;
+
+
+
 
 
 

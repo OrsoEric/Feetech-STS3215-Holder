@@ -1,8 +1,20 @@
+//----------------------------------------
+//	PRIMITIVES
+//----------------------------------------
+
+include <libs/split_front_rear.scad>
+
+//----------------------------------------
+//	STS3215 
+//----------------------------------------
+
 include <sts3215_holder.scad>
 
 include <sts3215_hub.scad>
 
-include <libs/split_front_rear.scad>
+//----------------------------------------
+//	GEOMETRY
+//----------------------------------------
 
 g_x_show_sts3215_twin_servo = false;
 g_x_show_sts3215_twin_holder = true;
@@ -110,6 +122,9 @@ module assembly_flange
 	}	//Difference assembly
 }	//assembly_flange()
 
+//----------------------------------------
+//	STS3215 TWIN HOLDER
+//----------------------------------------
 
 module sts3215_twin_holder
 (
@@ -121,7 +136,7 @@ module sts3215_twin_holder
 		//	ASSEMBLY FLANGE
 	//i_w_flange_nut = 4.0+0.3,
 	i_w_flange_nut = 0.0,
-	i_w_flange_hole = 2.5+0.3,
+	i_w_flange_hole = 2.5+0.5,
 	i_w_flange_case = 4.0,
 )
 {
@@ -167,24 +182,6 @@ module sts3215_twin_holder
 					i_d_hub_bot_delta = 2,
 					i_r_edge_rounding = 1.0,
 					i_e_precision = n_precision,
-				);
-
-			}
-
-				//----------------------------------------
-				//	RIGHT PEG
-				//----------------------------------------
-
-			//Instance for the right hub
-			if (i_x_hub_right)
-			{
-				translate([0,l_w_side-0.1/2,l_h_disk])
-				rotate([0,90,90])
-				shape_cylinder
-				(
-					i_d = g_d_sts3215_peg,
-					i_h = g_h_sts3215_peg+0.1,
-					i_e = n_precision
 				);
 
 			}
@@ -294,6 +291,31 @@ module sts3215_twin_holder
 			);
 
 
+			//----------------------------------------
+			//	RIGHT BEARING
+			//----------------------------------------
+			// BEaring M3 D8 H4
+
+			color("purple")
+			translate
+			([
+				0,
+				//Align with right plate
+				+1.0 * g_w_servo_sts3215 + 1.5 * g_tw_wall + 2.0 * g_mw_fit,
+				//Put at the center cross of the screw holes
+				g_oh_sts3215_hub_bearing + g_th_wall + 0.0 * g_mh_fit
+			])
+			rotate([-90,0,0])
+			truncated_cone_top_rounded
+			(
+				i_r_bot = 0.5 * g_d_sts3215_hub_bearing_base,
+				i_r_top_delta = 0.5*(g_d_sts3215_hub_bearing_top-g_d_sts3215_hub_bearing_base),
+				i_h = g_h_sts3215_hub_bearing,
+				i_r_edge_rounding = 1,
+				i_e_precision = n_precision,
+			);
+
+
 		}
 		union()
 		{
@@ -326,6 +348,45 @@ module sts3215_twin_holder
 				);
 
 			}
+
+			//----------------------------------------
+			//	Drill through for bearing
+			//----------------------------------------
+
+			//Shaft
+			translate
+			([
+				0,
+				//Align with right plate
+				+1.0 * g_w_servo_sts3215 + 1.5 * g_tw_wall + 2.0 * g_mw_fit + g_h_sts3215_hub_bearing,
+				//Put at the center cross of the screw holes
+				g_oh_sts3215_hub_bearing + g_th_wall + 0.5*g_mh_fit
+			])
+			rotate([90,0,0])
+			shape_cylinder
+			(
+				i_d = g_p_sts3215_hub_bearing_screw_hole,
+				i_h = 8,
+				i_e = n_precision
+			);
+
+			//Nut
+			translate
+			([
+				0,
+				//Align with right plate
+				+1.0 * g_w_servo_sts3215 + 1.5 * g_tw_wall + 2.0 * g_mw_fit + 0.0 *  g_h_sts3215_hub_bearing+0.5,
+				//Put at the center cross of the screw holes
+				g_oh_sts3215_hub_bearing + g_th_wall + 0.5*g_mh_fit
+			])
+			rotate([90,0,0])
+			shape_cylinder
+			(
+				i_d = g_d_sts3215_hub_bearing_nut_hole,
+				i_h = 8,
+				i_e = n_precision
+			);
+
 		}
 	}
 }

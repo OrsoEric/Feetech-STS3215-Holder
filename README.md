@@ -1,14 +1,18 @@
 # Documentation
 
-[STS3215 C001 7.4V](https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear)
-
-[STS3215 C018 12V](https://www.feetechrc.com/525603)
-
 [Feetech STS Series](https://www.feetechrc.com/sts_ttl_series%20servo)
 
 [Tutorial](https://www.hackster.io/ian-hong/feetech-serial-bus-servo-sts3215-setup-guide-fd16aa)
 
 ![](/images/STS3212%20Drawing.jpg)
+
+# BOM
+
+[STS3215 C001 7.4V](https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear)
+
+[STS3215 C018 12V](https://www.feetechrc.com/525603)
+
+[M3 D8 H4 Bearing](https://www.ebay.it/itm/126201945413)
 
 
 # Add the front rails
